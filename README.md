@@ -97,6 +97,7 @@ To start again from a clean data set, use **Administration → Demo data**, in F
 | **3. Coordinated support** | Assessment, referral to a resource directory, actions with an owner and a due date |
 | **4. Continuous follow-up** | Next review dates, overdue flags, outcome recording, closing and reopening, an append-only timeline |
 | **5. Institutional insights** | Aggregated dashboard with small groups hidden; no individual case reaches the admin |
+| **6. Pilot evaluation** | Admin records aggregate adoption-funnel snapshots and manual pilot measures; case ownership, next-step and on-time follow-up indicators are derived from app data |
 
 **Adapted to each person.** Every role has its own home page (next step for a student, actions for a teacher, priorities and counts for an advisor). Students choose how and when to be contacted; everyone can set language, text size and high contrast, saved to their profile. A bell shows in-app notifications (new case, action assigned, review due, status change). A student can rate a closed request; advisors see the team workload and can reassign a case, and the dashboard shows the average rating (hidden below 5 responses). Students belong to a class (study level, specialty and group), which teachers and advisors can browse.
 
@@ -141,7 +142,10 @@ Requires Python 3.11+ and Node.js 18+.
 ```bash
 cd backend
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 cp ../.env.example .env            # then edit DATABASE_URL, or delete that line to use SQLite
 uvicorn app.main:app --reload --port 8000
@@ -240,7 +244,7 @@ fil/
 | `GET /api/workload`, `POST /api/cases/{id}/reassign` | advisor | Team workload; move a case to another advisor |
 | `POST /api/cases/{id}/assessment` · `/referral` · `/follow-up` · `/outcome` · `/reopen` | advisor | Move the case forward |
 | `GET /api/dashboard` | advisor, admin | Aggregated indicators |
-| `GET/PATCH /api/admin/rules`, `/admin/resources`, `GET /api/admin/audit`, `POST /api/admin/reset-demo` | admin | Administration |
+| `GET/PATCH /api/admin/rules`, `/admin/resources`, `GET /api/admin/audit`, `GET /api/admin/pilot`, `POST /api/admin/pilot/snapshots`, `POST /api/admin/reset-demo` | admin | Administration and aggregate pilot evaluation |
 
 ---
 

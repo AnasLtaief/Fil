@@ -126,6 +126,46 @@ input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--b
 
 /* Tables */
 .table-card { padding: 0; overflow-x: auto; }
+.pilot-history { min-width: 1050px; }
+.pilot-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; }
+.pilot-page > .page-header { animation: pilot-enter 420ms ease-out both; }
+.pilot-page > .notice { animation: pilot-enter 420ms 60ms ease-out both; }
+.pilot-section {
+  animation: pilot-enter 460ms ease-out both;
+}
+.pilot-metrics > .pilot-tile {
+  animation: pilot-enter 420ms ease-out both;
+}
+.pilot-metrics > .pilot-tile:nth-child(2) { animation-delay: 80ms; }
+.pilot-metrics > .pilot-tile:nth-child(3) { animation-delay: 140ms; }
+.pilot-metrics > .pilot-tile:nth-child(4) { animation-delay: 200ms; }
+.pilot-page .table tbody tr {
+  animation: pilot-row-enter 360ms ease-out both;
+}
+.pilot-page .pilot-form-grid input { transition: border-color 160ms ease, box-shadow 160ms ease; }
+.pilot-page .pilot-form-grid input:focus { box-shadow: 0 0 0 3px rgba(46, 107, 78, 0.14); }
+.pilot-page button { transition: transform 140ms ease, box-shadow 140ms ease; }
+.pilot-page button:not(:disabled):hover { transform: translateY(-1px); }
+.pilot-page button:not(:disabled):active { transform: translateY(0); }
+.pilot-page .success { animation: pilot-enter 240ms ease-out both; }
+@keyframes pilot-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pilot-row-enter {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pilot-page *,
+  .pilot-page *::before,
+  .pilot-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 .table-count { padding: 0.8rem 1rem 0; margin: 0; }
 .table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .table th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); font-weight: 600; padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); }
@@ -419,3 +459,108 @@ button.bell-item:hover { background: var(--brand-tint); }
 .picker-filters label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-2); }
 .picker-filters select { margin-top: 0.2rem; }
 @media (max-width: 720px) { .picker-filters { grid-template-columns: 1fr; } }
+
+/* Subtle motion across the app; content stays readable and motion is never continuous. */
+.topbar { animation: app-enter-top 360ms ease-out both; }
+.topbar nav a, button, .btn, input, select, textarea { transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+.topbar nav a:hover { transform: translateY(-1px); }
+button:hover:not(:disabled), .btn:hover { transform: translateY(-1px); }
+button:active:not(:disabled), .btn:active { transform: translateY(0) scale(0.98); }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(46, 107, 78, 0.14); }
+
+.content .page-header,
+.content > .case-header,
+.content > .stepper,
+.content > .filters,
+.content > .notice,
+.content > .card,
+.content > .tiles,
+.content > .two-col,
+.content .case-grid > .card,
+.content .case-main > .card {
+  animation: app-enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.content .tiles > .tile { animation: app-enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.content .tiles > .tile:nth-child(2) { animation-delay: 55ms; }
+.content .tiles > .tile:nth-child(3) { animation-delay: 110ms; }
+.content .tiles > .tile:nth-child(4) { animation-delay: 165ms; }
+.content .table tbody tr,
+.content .request-list > li,
+.content .action-list > li,
+.content .resource-list > li,
+.content .trace > li {
+  animation: app-row-enter 320ms ease-out both;
+}
+.content .table tbody tr:nth-child(2),
+.content .request-list > li:nth-child(2),
+.content .action-list > li:nth-child(2),
+.content .resource-list > li:nth-child(2),
+.content .trace > li:nth-child(2) { animation-delay: 45ms; }
+.content .table tbody tr:nth-child(3),
+.content .request-list > li:nth-child(3),
+.content .action-list > li:nth-child(3),
+.content .resource-list > li:nth-child(3),
+.content .trace > li:nth-child(3) { animation-delay: 90ms; }
+.content .table tbody tr:nth-child(4),
+.content .request-list > li:nth-child(4),
+.content .action-list > li:nth-child(4),
+.content .resource-list > li:nth-child(4),
+.content .trace > li:nth-child(4) { animation-delay: 135ms; }
+.content .table tbody tr:nth-child(5),
+.content .request-list > li:nth-child(5),
+.content .action-list > li:nth-child(5),
+.content .resource-list > li:nth-child(5),
+.content .trace > li:nth-child(5) { animation-delay: 180ms; }
+.content .timeline > li { animation: app-row-enter 320ms ease-out both; }
+.content .timeline > li:nth-child(2) { animation-delay: 45ms; }
+.content .timeline > li:nth-child(3) { animation-delay: 90ms; }
+.content .timeline > li:nth-child(4) { animation-delay: 135ms; }
+.content .timeline > li:nth-child(5) { animation-delay: 180ms; }
+.content .bar-fill, .content .load-fill {
+  transform-origin: left center;
+  animation: app-grow 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.content .stepper li.current .step-dot { animation: app-pop 300ms ease-out both; }
+.login-brand { animation: app-enter-left 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.login-card { animation: app-enter 500ms 100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.brand-pills > *,
+.brand-flow > li { animation: app-row-enter 360ms ease-out both; }
+.brand-pills > *:nth-child(2), .brand-flow > li:nth-child(2) { animation-delay: 70ms; }
+.brand-pills > *:nth-child(3), .brand-flow > li:nth-child(3) { animation-delay: 140ms; }
+
+@keyframes app-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes app-enter-top {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes app-enter-left {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes app-row-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes app-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes app-pop {
+  0% { transform: scale(0.85); }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

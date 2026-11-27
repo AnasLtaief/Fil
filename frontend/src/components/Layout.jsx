@@ -9,7 +9,8 @@ const NAV = {
   teacher: [['/home', 'nav.home'], ['/concern/new', 'nav.concern']],
   advisor: [['/home', 'nav.home'], ['/cases', 'nav.worklist'], ['/team', 'nav.team'], ['/dashboard', 'nav.dashboard']],
   admin: [['/home', 'nav.home'], ['/dashboard', 'nav.dashboard'], ['/admin/rules', 'nav.rules'],
-    ['/admin/resources', 'nav.resources'], ['/admin/audit', 'nav.audit'], ['/admin/demo', 'nav.demo']],
+    ['/admin/resources', 'nav.resources'], ['/admin/audit', 'nav.audit'], ['/admin/pilot', 'nav.pilot'],
+    ['/admin/demo', 'nav.demo']],
 }
 
 // Fil mark: a signal (dot) carried by one continuous thread that ends in a leaf (growth, outcome).

@@ -10,6 +10,7 @@ import Dashboard from './pages/Dashboard.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import NewConcern from './pages/NewConcern.jsx'
+import PilotEvaluation from './pages/PilotEvaluation.jsx'
 import NewRequest from './pages/NewRequest.jsx'
 import Settings from './pages/Settings.jsx'
 import StudentFile from './pages/StudentFile.jsx'
@@ -63,6 +64,7 @@ export default function App() {
         <Route path="/admin/rules" element={<Only roles={['admin']}><Rules /></Only>} />
         <Route path="/admin/resources" element={<Only roles={['admin']}><Resources /></Only>} />
         <Route path="/admin/audit" element={<Only roles={['admin']}><Audit /></Only>} />
+        <Route path="/admin/pilot" element={<Only roles={['admin']}><PilotEvaluation /></Only>} />
         <Route path="/admin/demo" element={<Only roles={['admin']}><DemoData /></Only>} />
       </Route>
       <Route path="*" element={<Navigate to={homeFor(user.role)} replace />} />

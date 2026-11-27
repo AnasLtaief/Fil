@@ -267,3 +267,21 @@ class AppMeta(Base):
     __tablename__ = "app_meta"
     key: Mapped[str] = mapped_column(String(40), primary_key=True)
     value: Mapped[str] = mapped_column(String(200))
+
+
+class PilotSnapshot(Base):
+    """Aggregate-only pilot progress and evaluation measurements."""
+
+    __tablename__ = "pilot_snapshots"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    institutional_contacts: Mapped[int] = mapped_column(Integer)
+    sponsor_meetings: Mapped[int] = mapped_column(Integer)
+    approved_demos: Mapped[int] = mapped_column(Integer)
+    staff_onboarded: Mapped[int] = mapped_column(Integer)
+    students_invited: Mapped[int] = mapped_column(Integer)
+    consenting_active_users: Mapped[int] = mapped_column(Integer)
+    context_retrieval_seconds: Mapped[float | None] = mapped_column(Float)
+    staff_clarity_average: Mapped[float | None] = mapped_column(Float)
+    student_usefulness_average: Mapped[float | None] = mapped_column(Float)
+    privacy_access_incidents: Mapped[int] = mapped_column(Integer)
